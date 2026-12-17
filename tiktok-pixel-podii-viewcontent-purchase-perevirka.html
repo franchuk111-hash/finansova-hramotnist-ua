@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Pixel: які події налаштувати до запуску реклами</title>
+<meta name="description" content="ViewContent, AddToCart, InitiateCheckout і Purchase: навіщо дублювати події між браузером і сервером, як перевірити сигнал у Pixel Helper і що ламає статистику.">
+<link rel="canonical" href="https://franchuk111-hash.github.io/finansova-hramotnist-ua/tiktok-pixel-podii-viewcontent-purchase-perevirka.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TikTok Pixel: які події налаштувати до запуску реклами", "description": "ViewContent, AddToCart, InitiateCheckout і Purchase: навіщо дублювати події між браузером і сервером, як перевірити сигнал у Pixel Helper і що ламає статистику.", "inLanguage": "uk", "author": {"@type": "Organization", "name": "TikTok Ads UA"}, "publisher": {"@type": "Organization", "name": "TikTok Ads UA"}, "datePublished": "2026-12-17", "dateModified": "2026-12-17", "mainEntityOfPage": "https://franchuk111-hash.github.io/finansova-hramotnist-ua/tiktok-pixel-podii-viewcontent-purchase-perevirka.html"}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#f7f8fa;line-height:1.75}
+.wrap{max-width:780px;margin:0 auto;padding:44px 20px 64px}
+h1{font-size:30px;line-height:1.25;margin-bottom:18px}
+h2{font-size:21px;margin:30px 0 12px}
+p{margin-bottom:14px;color:#333}
+ul{margin:0 0 16px 22px;color:#333}
+li{margin-bottom:8px}
+a{color:#0b5fd0;text-decoration:none;border-bottom:1px solid #cfe0f7}
+a:hover{border-bottom-color:#0b5fd0}
+.meta{font-size:13px;color:#7a8394;margin-bottom:26px}
+.note{margin-top:38px;padding:16px 18px;background:#fff;border:1px solid #e6e9ef;border-radius:10px;font-size:13px;color:#5b6472}
+nav{font-size:14px;margin-bottom:28px}
+nav a{margin-right:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="./">Головна</a><a href="https://tiktok-ads.com.ua/tiktok-pixel/">TikTok Ads UA</a></nav>
+<h1>TikTok Pixel: події, які варто налаштувати до запуску</h1>
+<p class="meta">Оновлено 17 грудня 2026 · TikTok Ads UA</p>
+<p>Піксель — це не кнопка «встановити і забути», а джерело даних, за якими алгоритм TikTok вирішує, кому показувати рекламу. Якщо події передаються неточно, кампанія вчиться на хибному сигналі й дорожчає. Нижче — практичний мінімум, який варто закрити до першого платежу за покази.</p>
+<h2>Що насправді передає піксель</h2>
+<p>Скрипт на сторінці фіксує дію користувача й відправляє подію в TikTok з ідентифікатором сесії та параметрами. Без подій рекламодавець бачить лише кліки й покази, але не бачить, хто з них дійшов до кошика чи оплати. Саме тому кампанії без пікселя зазвичай оптимізуються на найдешевший клік, а не на замовлення.</p>
+<h2>Чотири події, без яких не порахувати CPA</h2>
+<ul>
+<li><strong>ViewContent</strong> — перегляд сторінки товару або послуги. Допомагає відсіяти тих, хто просто відкрив сайт.</li>
+<li><strong>AddToCart</strong> — додавання в кошик. Це найсильніший сигнал зацікавленості до етапу оплати.</li>
+<li><strong>InitiateCheckout</strong> — початок оформлення. Варто використовувати навіть тоді, коли оплата відбувається на іншому домені.</li>
+<li><strong>Purchase</strong> — фактична оплата. Ця подія має передаватися з реальною сумою та валютою, інакше ROI в кабінеті буде фіктивним.</li>
+</ul>
+<h2>Дубляться події чи ні: навіщо event_id</h2>
+<p>Якщо на сайті стоїть і браузерний піксель, і серверна відправка через Conversions API, одна покупка може зафіксуватися двічі. TikTok склеює такі події за однаковим <strong>event_id</strong>. Якщо ідентифікатор не переданий, статистика подвоїться, а оптимізація побачить удвічі більше замовлень, ніж є насправді. Правило просте: один і той самий івент — один і той самий event_id на обох каналах.</p>
+<h2>Перевірка в Pixel Helper</h2>
+<p>Розширення TikTok Pixel Helper показує, які події спрацювали на сторінці й з якими параметрами. Мінімальний тест: відкрити товар, додати його в кошик, почати оформлення й підтвердити тестову оплату. На кожному кроці в розширенні має з’явитися відповідна подія, а в кабінеті — новий запис у подіях. Якщо подія є в браузері, але не прийшла в TikTok, перевіряють статус джерела даних і час модерації сигналу.</p>
+<h2>Три помилки, які псують навчання кампанії</h2>
+<ul>
+<li>Подією Purchase позначають перегляд сторінки «дякуємо» — алгоритм отримує фальшиві конверсії.</li>
+<li>Піксель встановлений на всіх сторінках, але події викликаються лише в одному шаблоні — частина шляху губиться.</li>
+<li>Одна й та сама подія дублюється без event_id — реальні цифри в кабінеті завищені вдвічі.</li>
+</ul>
+<h2>Коли подій замало</h2>
+<p>Для маленького бюджету повний набір подій може виглядати надлишковим. Але якщо кампанія працює на покупку, то базовий ланцюжок ViewContent → AddToCart → Purchase варто залишити з першого дня. Для послуг без кошика замінюють AddToCart на подію подання заявки, а Purchase — на підтверджений дзвінок або договір, який фіксується вже в CRM.</p>
+<h2>Чого не робити під час тесту</h2>
+<p>Перші тижні краще не міняти одночасно й креатив, й аудиторію, й ставку: тоді неможливо зрозуміти, що саме вплинуло на результат. Спочатку залишають стабільними налаштування й міняють лише одну змінну — обкладинку або перші три секунди відео. Також не варто вимикати кампанію, яка кілька днів показує високий CPA: алгоритму потрібно до кількох діб, щоб вийти з фази навчання. І ще одне: не переносьте бюджет між групами щодня — великі стрибки скидають групу назад у навчальний стан.</p>
+<h2>Де подивитися покрокову інструкцію</h2>
+<p>Порядок встановлення скрипта, налаштування подій і перевірка через Pixel Helper зібрані в окремому розборі — <a href="https://tiktok-ads.com.ua/tiktok-pixel/">налаштування TikTok Pixel</a>. Там же описано варіант із Google Tag Manager для сайтів, де скрипт потрібно ставити без правок шаблону.</p>
+<p>Головне правило незмінне: спочатку налаштувати й перевірити сигнал, а вже потім збільшувати бюджет. Точні дані про покупки коштують дешевше за кілька тижнів оптимізації наосліп.</p>
+<div class="note">Матеріал підготовлено редакцією <a href="https://tiktok-ads.com.ua/">TikTok Ads UA</a>. Умови та інтерфейс TikTok Ads Manager можуть змінюватися — перевіряйте актуальні дані в кабінеті.</div>
+</div>
+</body>
+</html>
